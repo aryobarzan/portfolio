@@ -1,7 +1,6 @@
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection,
   provideZonelessChangeDetection,
 } from '@angular/core';
 import {
@@ -9,6 +8,7 @@ import {
   provideRouter,
   withInMemoryScrolling,
   withPreloading,
+  withViewTransitions,
 } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -23,6 +23,7 @@ export const appConfig: ApplicationConfig = {
       // Fetch the lazy-loaded article chunks in the background once the first page is up, so
       // opening Articles doesn't wait on a main -> route chunk -> shared chunk request chain.
       withPreloading(PreloadAllModules),
+      withViewTransitions(),
     ),
   ],
 };
