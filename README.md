@@ -18,8 +18,8 @@ Once the server is running, open your browser and navigate to `http://localhost:
 To test the production performance, build and serve the production build locally:
 
 ```bash
-npx ng build --base-href "/"
-npx http-server docs -p 8080 --proxy http://localhost:8080? -c-1
+pnpm exec ng build --base-href "/"
+pnpm dlx http-server docs -p 8080 --proxy http://localhost:8080? -c-1
 ```
 
 - The build writes to `docs/`, the tracked GitHub Pages output, so don't commit it unintentionally.

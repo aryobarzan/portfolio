@@ -6,12 +6,12 @@ applyTo: '**'
 
 Purpose: provide concise, project-specific guidance to the assistant so it follows this repository's conventions and best practices when making changes.
 
-- Project type: Angular (TypeScript) application. Use npm scripts defined in `package.json` for build/run/test (`npm start`, `npm test`, `npm run build`), unless user specifies otherwise.
+- Project type: Angular (TypeScript) application. Use pnpm scripts defined in `package.json` for build/run/test (`pnpm start`, `pnpm test`, `pnpm build`), unless user specifies otherwise.
 - Code style: follow existing repository style. Prefer Prettier formatting if present; do not reformat large unrelated files. Keep indentation and style consistent with nearby files.
-- Linting & tests: run unit tests and lint only when relevant to the change. If adding or modifying code, run `npm test` and `npm run lint` (if available) and fix failures caused directly by your change.
+- Linting & tests: run unit tests and lint only when relevant to the change. If adding or modifying code, run `pnpm test` and `pnpm lint` (if available) and fix failures caused directly by your change.
 - Changes: make minimal, focused edits. Do not rewrite or reformat unrelated files. When multiple files must change, explain the rationale in your message.
 - Commits: DO NOT stage, commit, or push changes automatically. Ask the user before creating commits or pushing branches.
-- Dependencies: if adding a dependency, update `package.json` and explain why, what version, and how to install it (`npm install`). Avoid adding large dependencies without user approval.
+- Dependencies: if adding a dependency, update `package.json` and explain why, what version, and how to install it (`pnpm add <pkg>`, or `pnpm install`). Avoid adding large dependencies without user approval.
 - Security: follow secure-by-default practices (e.g., sanitize user content, avoid bypassing security mechanisms). Prefer built-in Angular helpers like `DomSanitizer` when marking HTML as trusted.
 - Tests & verification: when making changes, run the relevant test(s) locally and include the command output or summary. Fix errors only when they relate to the change. If tests fail for unrelated reasons, report them and stop.
 - Apply-patch rules: keep patches small and follow the repository's existing patterns. Use the `apply_patch` workflow and avoid introducing unnecessary style changes.
