@@ -25,18 +25,20 @@ export const routes: Routes = [
   },
   {
     path: 'dartblock',
+    title: 'DartBlock Demo',
     component: Dartblock,
   },
   { path: 'home', component: ProfilePage },
-  { path: 'projects', component: ProjectsPage },
-  { path: 'experience', component: WorkExperiences },
-  { path: 'publications', component: PublicationsPage },
+  { path: 'projects', title: 'Projects', component: ProjectsPage },
+  { path: 'experience', title: 'Experience', component: WorkExperiences },
+  { path: 'publications', title: 'Publications', component: PublicationsPage },
   // Articles — lazy-loaded, since this list will keep growing and each article
   // page ships its own body content/components that don't need to be in the initial bundle.
   // One route per entry in ARTICLES; `data.article` is bound to the page's `article` input
   // (see withComponentInputBinding in app.config.ts).
   {
     path: 'articles',
+    title: 'Articles',
     // Lazy: dynamic import() creates a separate chunk, preloaded in the background (see app.config.ts).
     loadComponent: () =>
       import('./views/articles/articles-page/articles-page').then((m) => m.ArticlesPage),
@@ -44,20 +46,22 @@ export const routes: Routes = [
   },
   ...ARTICLES.map((article) => ({
     path: `articles/${article.slug}`,
+    title: article.title,
     loadComponent: article.load,
     data: { article },
   })),
   // Projects
-  { path: 'projects/hope4rosiorii', component: Hope4rosioriiPage },
-  { path: 'projects/gridlock', component: GridlockPage },
-  { path: 'projects/photo-classifier', component: PhotoClassifierPage },
-  { path: 'projects/beaconq', component: BeaconQPage },
-  { path: 'projects/dartblock', component: DartblockPage },
-  { path: 'projects/sketchnoting', component: SketchnotingPage },
-  { path: 'projects/yactul', component: YactulPage },
-  { path: 'projects/kitty-bot', component: KittyBotPage },
+  { path: 'projects/hope4rosiorii', title: 'Hope 4 Rosiorii', component: Hope4rosioriiPage },
+  { path: 'projects/gridlock', title: 'GridLock', component: GridlockPage },
+  { path: 'projects/photo-classifier', title: 'Photo Classifier', component: PhotoClassifierPage },
+  { path: 'projects/beaconq', title: 'BEACON Q', component: BeaconQPage },
+  { path: 'projects/dartblock', title: 'DartBlock', component: DartblockPage },
+  { path: 'projects/sketchnoting', title: 'Sketchnoting', component: SketchnotingPage },
+  { path: 'projects/yactul', title: 'Yactul', component: YactulPage },
+  { path: 'projects/kitty-bot', title: 'Kitty (Discord Bot)', component: KittyBotPage },
   {
     path: 'gridlock/privacy-policy',
+    title: 'GridLock Privacy Policy',
     component: GridLockPrivacyPolicyPage,
   },
 ];

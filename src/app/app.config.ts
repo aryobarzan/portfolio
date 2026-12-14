@@ -4,6 +4,7 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import {
+  TitleStrategy,
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
@@ -13,6 +14,7 @@ import {
 
 import { routes } from './app.routes';
 import { OptInPreloadingStrategy } from './core/other/opt-in-preloading.strategy';
+import { PageTitleStrategy } from './core/other/page-title.strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -29,5 +31,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withViewTransitions(),
     ),
+    // Tab titles from each route's `title` (see app.routes.ts).
+    { provide: TitleStrategy, useClass: PageTitleStrategy },
   ],
 };
