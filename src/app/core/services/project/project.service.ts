@@ -1,5 +1,57 @@
 import { Injectable } from '@angular/core';
 import { Project, ProjectFeature } from './project';
+
+const omisearchFeatures: ProjectFeature[] = [
+  {
+    title: 'Differential Gene Expression',
+    description:
+      "The backend (Python) incorporates a separate module handling the differential gene expression analysis: log2 fold change, statistical tests (Welch's t-test, Mann-Whitney U), false discovery rate correction (Benjamini-Hochberg).",
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/analysis.webp',
+  },
+  {
+    title: 'Input',
+    description:
+      'A clean input design for the core research data: a hybrid drag-and-drop zone for .csv files, with an alternative option to directly paste the data as text. Client validation catches missing columns, duplicate IDs, replicate shortages, sample/scale mismatches, and non-numeric values before upload to the backend.',
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/input.webp',
+  },
+  {
+    title: 'Provenance',
+    description:
+      'Uploaded data files apply two-layer de-identification (optional browser sample-ID pseudonymization with local key-map export + backend stripping of extra annotation columns). Analysis runs store input SHA-256 digests, export an IEEE 2791-2020 BioCompute-inspired manifest.json, and log an append-only audit trail.',
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/provenance.webp',
+  },
+  {
+    title: 'Cytoscape',
+    description:
+      'The framework Cytoscape.js is integrated to support graph-based views for the gene data and their interaction values.',
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/cytoscape.webp',
+  },
+  {
+    title: 'User Interface',
+    description:
+      "The design language of the client app is heavily inspired by Google's Material Design 3 Expressive, with a tabular Google Sans Code font for numeric values and formulas. Tables support sorting and filtering, explainer dialogs are available for the core analysis aspects, and a one-click quick start card lets the user run a sample differential gene expression analysis.",
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/home.webp',
+  },
+  {
+    title: 'Zero-Config',
+    description:
+      'The frontend client and the backend API server can be started via a single docker compose command. Authentication key-pair is auto-generated and a lightweight SQLite solution is used for the data storage of the backend.',
+    icon: 'grid_view',
+  },
+  {
+    title: 'Testing',
+    description:
+      'The main functionalities related to the Python data analysis module features extensive unit tests.',
+    icon: 'grid_view',
+    imagePath: 'assets/projects/omisearch/unit-test.webp',
+  },
+];
+
 const hope4rosioriiFeatures: ProjectFeature[] = [
   {
     title: 'Sanity (CMS)',
@@ -130,6 +182,54 @@ const gridlockFeatures: ProjectFeature[] = [
 })
 export class ProjectService {
   readonly projects: Project[] = [
+    {
+      title: 'Omisearch',
+      id: '04-OS-10',
+      detailRoute: '/projects/omisearch',
+      shortDescription: 'Web interface for viewing tabular omics data.',
+      description:
+        'Omisearch is a web application that makes tabular omics differential gene expression (DGE) analysis and gene–gene interaction network exploration accessible to non-tech savvy users.',
+      keywords: ['Next.js', 'FastAPI', 'Cytoscape.js'],
+      technologies: [
+        { name: 'TypeScript', isLanguage: true },
+        { name: 'Next.js', isLanguage: false },
+        { name: 'Tailwind CSS', isLanguage: false },
+        { name: 'React Hook Form', isLanguage: false },
+        { name: 'Cytoscape.js', isLanguage: false },
+        { name: 'Python', isLanguage: true },
+        { name: 'FastAPI', isLanguage: false },
+        { name: 'pandas', isLanguage: false },
+        { name: 'scipy', isLanguage: false },
+        { name: 'statsmodels', isLanguage: false },
+        { name: 'SQLite', isLanguage: false },
+      ],
+      specifications: [
+        {
+          key: 'release',
+          value: '2026',
+        },
+        {
+          key: 'type',
+          value: 'app',
+        },
+        {
+          key: 'access',
+          value: 'open_source',
+        },
+      ],
+      year: 2026,
+      iconURL: 'assets/images/omisearch.webp',
+      links: [
+        {
+          name: 'GitHub',
+          type: 'GitHub',
+          url: 'https://github.com/aryobarzan/omisearch',
+          isExternal: true,
+        },
+      ],
+      images: [],
+      features: omisearchFeatures,
+    },
     {
       title: 'Hope 4 Rosiorii',
       id: '26-HR-44',

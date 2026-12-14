@@ -30,14 +30,20 @@
       </button>
 
       <div class="expanded-layout">
-        <!-- Image — click to open fullscreen overlay -->
+        <!-- Image — click to open fullscreen overlay; falls back to the feature icon -->
         <div class="expanded-image-wrapper">
-          <img
-            [src]="feature.imagePath"
-            [alt]="feature.title"
-            class="expanded-image"
-            (click)="openImageOverlay(feature)"
-          />
+          @if (feature.imagePath) {
+            <img
+              [src]="feature.imagePath"
+              [alt]="feature.title"
+              class="expanded-image"
+              (click)="openImageOverlay(feature)"
+            />
+          } @else {
+            <div class="expanded-icon-fallback" aria-hidden="true">
+              <span class="material-symbols-outlined">{{ feature.icon }}</span>
+            </div>
+          }
         </div>
 
         <!-- Content -->

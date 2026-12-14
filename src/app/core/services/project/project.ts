@@ -20,7 +20,7 @@ export interface Project {
 export interface ProjectFeature {
   title: string;
   description: string;
-  imagePath: string;
+  imagePath?: string | null;
   icon: string;
 }
 

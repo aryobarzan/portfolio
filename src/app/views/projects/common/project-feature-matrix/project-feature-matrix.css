@@ -75,7 +75,7 @@
   font-size: var(--t-card-title, 0.8rem);
   font-weight: var(--w-semi, 400);
   color: var(--fg-2, #dddce0);
-  text-align: start;
+  text-align: center;
   font-family: var(--font-display, 'Space-Grotesk', sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -113,6 +113,22 @@
   width: 100%;
   height: auto;
   cursor: pointer;
+}
+
+.expanded-icon-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid color-mix(in srgb, var(--traxus-primary, #c5ff3a) 25%, transparent);
+  background: color-mix(in srgb, var(--traxus-primary, #c5ff3a) 5%, transparent);
+}
+
+.expanded-icon-fallback .material-symbols-outlined {
+  font-size: 6rem;
+  color: var(--traxus-primary, #c5ff3a);
+  opacity: 0.8;
 }
 
 .expanded-content {

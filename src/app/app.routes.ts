@@ -14,6 +14,7 @@ import { KittyBotPage } from './views/projects/kitty-bot/kitty-bot-page/kitty-bo
 import { PhotoClassifierPage } from './views/projects/photo-classifier/photo-classifier-page/photo-classifier-page';
 import { ARTICLES } from './core/services/article/articles';
 import { Hope4rosioriiPage } from './views/projects/hope4rosiorii/hope4rosiorii-page/hope4rosiorii-page';
+import { OmisearchPage } from './views/projects/omisearch/omisearch-page/omisearch-page';
 
 // `component` = eager: the component is statically imported above, so it ships in the main bundle.
 // `loadComponent` = lazy: a dynamic import() that esbuild splits into its own chunk, fetched on
@@ -51,6 +52,7 @@ export const routes: Routes = [
     data: { article },
   })),
   // Projects
+  { path: 'projects/omisearch', title: 'Omisearch', component: OmisearchPage },
   { path: 'projects/hope4rosiorii', title: 'Hope 4 Rosiorii', component: Hope4rosioriiPage },
   { path: 'projects/gridlock', title: 'GridLock', component: GridlockPage },
   { path: 'projects/photo-classifier', title: 'Photo Classifier', component: PhotoClassifierPage },
