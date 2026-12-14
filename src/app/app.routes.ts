@@ -37,9 +37,10 @@ export const routes: Routes = [
   // (see withComponentInputBinding in app.config.ts).
   {
     path: 'articles',
-    // Lazy: dynamic import() creates a separate chunk.
+    // Lazy: dynamic import() creates a separate chunk, preloaded in the background (see app.config.ts).
     loadComponent: () =>
       import('./views/articles/articles-page/articles-page').then((m) => m.ArticlesPage),
+    data: { preload: true },
   },
   ...ARTICLES.map((article) => ({
     path: `articles/${article.slug}`,
