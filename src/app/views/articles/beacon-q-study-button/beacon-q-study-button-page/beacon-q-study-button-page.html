@@ -17,23 +17,129 @@
         <p>Pen and paper, Figma, Flutter.</p>
       </app-article-callout>
     </app-article-callout-row>
-    <!-- <div [innerHTML]="overviewMarkdown | markdown | async"></div> -->
   </app-article-section>
 
   <app-article-section title="Context">
-    <div [innerHTML]="contextMarkdown | markdown | async"></div>
+    <p>
+      At its core, BEACON Q acts as a self-testing app for students, thanks to its replayable
+      quizzes and adaptive difficulty algorithm. Its premise rests on the testing effect: the idea
+      that testing a learner on a set of concepts improves their long-term retention more than
+      simply restudying the material.
+    </p>
+    <p>
+      Testing alone, however, isn't enough: learners still need to study the material at least once,
+      or restudy it after repeated quiz failures.
+    </p>
+    <p>
+      To address this, I built learning material directly into the app, hoping to encourage studying
+      alongside self-testing so students wouldn't need to fall back on separate lecture notes.
+    </p>
+    <p>
+      This learning material is available throughout the app, including on dedicated lecture pages.
+      Students aren't required to play quizzes to access it — they can study topics independently
+      before attempting the testing activities.
+    </p>
+    <p>
+      One scenario matters most for additional studying: right after a student answers a question
+      incorrectly. In that moment, it's not enough to just show the correct answer and prevent them
+      from encoding wrong information — I also wanted to prompt them to briefly review the relevant
+      learning material before moving on. This matters even more because BEACON Q automatically
+      re-schedules activities within the same play session: if a student answers question X
+      incorrectly, they may see another attempt at that same question after a short gap.
+    </p>
   </app-article-section>
 
   <app-article-section title="The Challenge">
-    <div [innerHTML]="challengeMarkdown | markdown | async"></div>
+    <p>
+      The play page is a dense view with an extensive set of information on display, both when
+      answering and when reviewing the correction. The core UX/UI challenge came down to one
+      question:
+    </p>
+    <ul>
+      <li>Where should the learning material live on this page?</li>
+    </ul>
+    <p>I judged any solution against two criteria:</p>
+    <ul>
+      <li>
+        <strong>Non-intrusive</strong>: the testing experience needed to remain the student's main
+        focus.
+        <ul>
+          <li>
+            The components needed to answer the question — the question itself, supplementary
+            images, etc. — couldn't be pushed aside.
+          </li>
+          <li>
+            The correction of the student's answer needed to stay front and center, since encoding
+            the correct information is the priority.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Available</strong>: the relevant learning material needed to be easy to reach.
+        <ul>
+          <li>
+            Students shouldn't have to leave the play session and navigate to a separate page to
+            access learning resources.
+          </li>
+          <li>
+            When reviewing learning material within the play page, students shouldn't lose their
+            original context — the question and their answer needed to stay at least partially
+            visible as a reminder of what prompted the review.
+          </li>
+        </ul>
+      </li>
+    </ul>
   </app-article-section>
 
   <app-article-section title="The Problem">
-    <div [innerHTML]="problemMarkdown | markdown | async"></div>
+    <p>
+      The obvious solution seemed simple: place a small, dedicated button somewhere on the play page
+      that fetches and displays the relevant learning material for that question.
+    </p>
+    <p>
+      That's the approach I shipped first (V1) - and the problem became clear after a full semester
+      of use: study rates were exceptionally low. In one university class, students logged only 321
+      total views across all learning resources in the app. With an average class size of 50
+      students, and roughly 12 lectures × 5 topics = 60 topics available per student over the
+      semester, 321 views works out to about 6.4 views per student - barely 10% of the material
+      available to them.
+    </p>
   </app-article-section>
 
   <app-article-section title="Prototypes">
-    <div [innerHTML]="v1Markdown | markdown | async"></div>
+    <p><strong>V1</strong> - I placed an icon-only button in the top toolbar of the play page:</p>
+    <ul>
+      <li>I used the familiar "read more" symbol from the Google Material icon set.</li>
+      <li>
+        I styled it as a filled Material IconButton, giving it more visual weight than the default
+        no-background style.
+      </li>
+      <li>
+        I disabled it during the answer phase, since I wanted students to attempt the question from
+        memory first, before falling back on the learning resources.
+      </li>
+      <li>I added a "Study..." tooltip, shown on long-press.</li>
+    </ul>
+    <p>This design had several drawbacks:</p>
+    <ul>
+      <li>The "read more" symbol didn't clearly convey the button's function to all users.</li>
+      <li>
+        I'd placed the study button next to mostly low- or no-interaction elements in the top
+        toolbar: the exit ('x') button that ends the entire play session, and the quiz timer and
+        progress indicator, which are purely informational.
+      </li>
+      <li>
+        Elements at the top of the screen are harder to reach for mobile users, especially on larger
+        devices.
+      </li>
+      <li>
+        Nothing on the play page - including the study button - conveyed which topic it linked to.
+      </li>
+      <li>
+        The numerous "Learn More" banners on the answer choices (which let students view short
+        explainers for correct and incorrect answers) competed for the same attention.
+      </li>
+    </ul>
     <app-article-figure
       [src]="images.v1"
       [width]="1080"
@@ -43,7 +149,25 @@
       caption="V1: the initial version of the study button shipped to production, featuring a universal IconButton in the top toolbar of the play page."
     />
 
-    <div [innerHTML]="v2Markdown | markdown | async"></div>
+    <p><strong>V2</strong> - I relocated the study button:</p>
+    <ul>
+      <li>
+        I replaced the icon-only button with an outlined button with a label, clearly indicating the
+        "Study" functionality.
+      </li>
+      <li>
+        I moved it to the bottom of the screen, next to the larger floating action button (FAB) for
+        continuing/finishing the play session, to make it easier to reach.
+      </li>
+      <li>
+        I hid it entirely during the answer phase, rather than showing a disabled state, to keep the
+        UI cleaner and keep students focused on answering.
+      </li>
+      <li>
+        This version still didn't convey which topics students could study, since it remained a
+        single, universal button.
+      </li>
+    </ul>
     <app-article-figure
       [src]="images.v2"
       [width]="864"
@@ -53,7 +177,22 @@
       caption="V2: an unshipped prototype of the study button, placing an OutlinedButton in the bottom section of the play page."
     />
 
-    <div [innerHTML]="v3Markdown | markdown | async"></div>
+    <p><strong>V3</strong> - I moved the study button again, still at the bottom of the screen:</p>
+    <ul>
+      <li>
+        I changed it from an outlined button to a mini FAB, placed above the larger continue/finish
+        FAB.
+      </li>
+      <li>
+        I used the app's tertiary Material color to visually distinguish it from the "Submit"
+        (primary) and "Continue/Finish" (secondary) FABs.
+      </li>
+      <li>
+        I dropped the label to save space, which reintroduced V1's original problem of unclear
+        function.
+      </li>
+      <li>Like V2, this version still didn't surface topic titles to the student.</li>
+    </ul>
     <app-article-figure
       [src]="images.v3"
       [width]="936"
@@ -63,7 +202,26 @@
       caption="V3: an unshipped prototype of the study button, placing a mini FAB above the existing primary FAB of the play page."
     />
 
-    <div [innerHTML]="v4Markdown | markdown | async"></div>
+    <p><strong>V4</strong> - Similar to V3, but I adjusted the FAB's display:</p>
+    <ul>
+      <li>
+        I replaced the icon-only mini FAB with an extended FAB containing both an icon and a label
+        ("Study").
+      </li>
+      <li>
+        Instead of the tertiary color, I used the primary color to match its functionality with the
+        "Learn More" banners, where both cases refer to studying.
+      </li>
+      <li>
+        The added label conveys the functionality better and the larger sizing gives it more
+        prominence, though it starts to clash with the main FAB's importance and still does not
+        surface the topic titles.
+      </li>
+    </ul>
+    <p>
+      I shipped V1 to production; I shelved V2, V3 and V4 during prototyping in favor of the final
+      design, V5.
+    </p>
     <app-article-figure
       [src]="images.v4"
       [width]="936"
@@ -73,7 +231,24 @@
       caption="V4: an unshipped prototype of the study button, placing an extended FAB above the existing primary FAB of the play page."
     />
 
-    <div [innerHTML]="v5Markdown | markdown | async"></div>
+    <p><strong>V5</strong> — I designed this version to solve the topic-title problem directly:</p>
+    <ul>
+      <li>
+        Instead of a single universal study button, I showed each topic associated with the quiz
+        activity as its own separate button.
+      </li>
+      <li>I used outlined buttons labeled with the topic title, dropping icons to save space.</li>
+      <li>
+        I kept the accessibility gains from V2 and V3 by placing these buttons at the bottom of the
+        screen.
+      </li>
+      <li>
+        To handle a variable number of topics, I used a horizontal scrolling strip. Even with 5+
+        topics, the row stays within a single line of screen space, and its horizontal scroll
+        doesn't interfere with the page's vertical scroll, since the entire bottom container is
+        pinned in place.
+      </li>
+    </ul>
     <app-article-figure
       [src]="images.v5"
       [width]="1080"
@@ -85,7 +260,10 @@
   </app-article-section>
 
   <app-article-section title="Results">
-    <div [innerHTML]="resultsIntroMarkdown | markdown | async"></div>
+    <p>
+      To measure the impact of this redesign, I compared topic views by source between the initial
+      version (V1) and the final one (V5), as shown in Figure 1.
+    </p>
     <app-article-figure
       [src]="images.results"
       [width]="1043"
@@ -93,10 +271,37 @@
       alt="Topic resource views by source, comparing V1 and V5"
       caption="Figure 1: total number of topic resource views by users from each available source within the app."
     />
-    <div [innerHTML]="resultsMarkdown | markdown | async"></div>
+    <p>
+      As noted above, total topic resource views for Programming 2 ('24) — P2 '24, the
+      second-semester "Programming 2" course at the University of Luxembourg, taught in Swift — were
+      only 321 under V1. After introducing V5, views jumped to 1,977 in Programming 1 ('24) — P1
+      '24, the first-semester "Programming 1" course, taught in Java — and 1,562 in Programming 2
+      ('25). P2 '25 is the more directly comparable data point, since it shares the same course
+      material and a similar average class size to P2 '24, my original V1 baseline.
+    </p>
+    <p>
+      Broken down by source, the play page became the single most popular place for students to
+      study topics under V5 — a source that had generated negligible views under V1.
+    </p>
   </app-article-section>
 
   <app-article-section title="Conclusion">
-    <div [innerHTML]="conclusionMarkdown | markdown | async"></div>
+    <p>
+      BEACON Q aims to be an all-in-one platform for students' self-paced learning, combining
+      testing and studying in one place. To encourage more contextualized studying right after a
+      quiz question, I redesigned the play page's UI to put the right information front and center,
+      within easy reach, without cluttering the interface — and the resulting jump in
+      play-page-driven study views suggests the redesign delivered on that goal.
+    </p>
+    <p>
+      More broadly, this project is why I treat in-the-wild usage data as a design input, not just a
+      launch metric. V1 looked reasonable on paper — it followed familiar icon conventions and sat
+      in a plausible spot in the toolbar — but it took a full semester of real classroom use to show
+      that "reasonable" wasn't the same as "used." And the fix that actually moved the numbers
+      wasn't icon clarity, color, or position, which is where V2 and V3 spent their effort — it was
+      surfacing the specific topic behind each button. I carried that same build–measure–iterate
+      discipline through every subsequent version of BEACON Q over the following three years of
+      semesters.
+    </p>
   </app-article-section>
 </app-article-page>

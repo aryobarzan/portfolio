@@ -1,8 +1,9 @@
 /* ============================================================================
  * ARTICLE PROSE
- * Styles for markdown rendered into an article body. Tailwind's preflight strips
+ * Styles for prose in an article body: plain HTML projected into an article
+ * section, and markdown rendered via [innerHTML]. Tailwind's preflight strips
  * list markers and paragraph margins, and component-scoped styles can't reach
- * [innerHTML] content, so these live globally under .article-prose.
+ * projected or [innerHTML] content, so these live globally under .article-prose.
  * ============================================================================ */
 .article-prose p {
   margin: 0 0 1rem;
