@@ -6,6 +6,7 @@ import {
 import {
   PreloadAllModules,
   provideRouter,
+  withComponentInputBinding,
   withInMemoryScrolling,
   withPreloading,
   withViewTransitions,
@@ -23,6 +24,8 @@ export const appConfig: ApplicationConfig = {
       // Fetch the lazy-loaded article chunks in the background once the first page is up, so
       // opening Articles doesn't wait on a main -> route chunk -> shared chunk request chain.
       withPreloading(PreloadAllModules),
+      // Binds route data/params to routed components' inputs (used to hand each article page its entry).
+      withComponentInputBinding(),
       withViewTransitions(),
     ),
   ],

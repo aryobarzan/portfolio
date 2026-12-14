@@ -18,7 +18,7 @@
       </aside>
       <button
         class="traxus-text-button gap-2 flex items-center align-middle ml-auto"
-        [routerLink]="article().detailRoute"
+        [routerLink]="['/articles', article().slug]"
       >
         <span>READ</span>
         <span class="material-symbols-outlined link-button-icon" style="top: 0">

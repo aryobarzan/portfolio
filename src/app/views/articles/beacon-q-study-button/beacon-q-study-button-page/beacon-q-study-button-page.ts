@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Article } from '../../../../core/services/article/article';
-import { ArticleService } from '../../../../core/services/article/article.service';
 import { ArticleFigure } from '../../common/article-figure/article-figure';
 import { ArticlePage } from '../../common/article-page/article-page';
 import { ArticleSection } from '../../common/article-section/article-section';
@@ -14,11 +13,8 @@ import { ArticleCalloutRow } from '../../common/article-callout-row/article-call
   styleUrl: './beacon-q-study-button-page.css',
 })
 export class BeaconQStudyButtonPage {
-  private readonly articleService = inject(ArticleService);
-
-  article: Article = this.articleService.articles.find(
-    (article) => article.slug === 'beacon-q-study-button',
-  ) as Article;
+  /** Bound from the route's data (see ARTICLES); never looked up by slug here. */
+  readonly article = input.required<Article>();
 
   private readonly imageBase = 'https://res.cloudinary.com/jnv7oicy/image/upload';
 

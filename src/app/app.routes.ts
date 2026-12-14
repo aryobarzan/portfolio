@@ -12,6 +12,7 @@ import { PublicationsPage } from './views/publications/publications-page/publica
 import { ProjectsPage } from './views/projects/projects-page/projects-page';
 import { KittyBotPage } from './views/projects/kitty-bot/kitty-bot-page/kitty-bot-page';
 import { PhotoClassifierPage } from './views/projects/photo-classifier/photo-classifier-page/photo-classifier-page';
+import { ARTICLES } from './core/services/article/articles';
 import { Hope4rosioriiPage } from './views/projects/hope4rosiorii/hope4rosiorii-page/hope4rosiorii-page';
 
 // `component` = eager: the component is statically imported above, so it ships in the main bundle.
@@ -32,19 +33,19 @@ export const routes: Routes = [
   { path: 'publications', component: PublicationsPage },
   // Articles — lazy-loaded, since this list will keep growing and each article
   // page ships its own body content/components that don't need to be in the initial bundle.
+  // One route per entry in ARTICLES; `data.article` is bound to the page's `article` input
+  // (see withComponentInputBinding in app.config.ts).
   {
     path: 'articles',
     // Lazy: dynamic import() creates a separate chunk.
     loadComponent: () =>
       import('./views/articles/articles-page/articles-page').then((m) => m.ArticlesPage),
   },
-  {
-    path: 'articles/beacon-q-study-button',
-    loadComponent: () =>
-      import('./views/articles/beacon-q-study-button/beacon-q-study-button-page/beacon-q-study-button-page').then(
-        (m) => m.BeaconQStudyButtonPage,
-      ),
-  },
+  ...ARTICLES.map((article) => ({
+    path: `articles/${article.slug}`,
+    loadComponent: article.load,
+    data: { article },
+  })),
   // Projects
   { path: 'projects/hope4rosiorii', component: Hope4rosioriiPage },
   { path: 'projects/gridlock', component: GridlockPage },

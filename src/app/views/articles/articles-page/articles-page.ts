@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { Article } from '../../../core/services/article/article';
-import { ArticleService } from '../../../core/services/article/article.service';
+import { ARTICLES } from '../../../core/services/article/articles';
 import { ArticleCard } from '../common/article-card/article-card';
 
 @Component({
@@ -10,12 +10,7 @@ import { ArticleCard } from '../common/article-card/article-card';
   styleUrl: './articles-page.css',
 })
 export class ArticlesPage {
-  articleService: ArticleService = inject(ArticleService);
-  articles: Article[] = [];
-
-  constructor() {
-    this.articles = this.articleService.articles;
-  }
+  readonly articles: readonly Article[] = ARTICLES;
 
   getAnimationStyle(index: number): { [key: string]: string } {
     // Have the article cards animate sequentially based on their indices.
