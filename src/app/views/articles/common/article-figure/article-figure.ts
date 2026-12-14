@@ -1,5 +1,6 @@
-import { Component, HostListener, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { CloudinaryPipe } from '../../../../core/pipes/cloudinary.pipe';
+import { ArticleLightboxService } from '../../../../core/services/article/article-lightbox.service';
 
 @Component({
   selector: 'app-article-figure',
@@ -11,25 +12,23 @@ export class ArticleFigure {
   src = input.required<string>();
   alt = input.required<string>();
   caption = input<string>();
-  /** Shows a small thumbnail that opens a larger version in an overlay when tapped. */
+  /**
+   * Shows a small thumbnail that opens the article's lightbox when tapped. Ignored outside an
+   * ArticlePage (no lightbox to open), where the image is shown full-size instead.
+   */
   expandable = input(false);
   /** Intrinsic size of the image; lets the browser reserve its space before it loads (avoids layout shift). */
   width = input<number>();
   height = input<number>();
 
-  // Small images are shown as a thumbnail, so there is no point downloading the full-size version.
-  protected get thumbWidth(): number {
-    return this.expandable() ? 480 : 1200;
-  }
+  private readonly lightbox = inject(ArticleLightboxService, { optional: true });
 
-  protected readonly isOpen = signal(false);
+  protected readonly canExpand = computed(() => this.expandable() && this.lightbox !== null);
+
+  // Small images are shown as a thumbnail, so there is no point downloading the full-size version.
+  protected readonly thumbWidth = computed(() => (this.canExpand() ? 480 : 1200));
 
   open(): void {
-    this.isOpen.set(true);
-  }
-
-  @HostListener('document:keydown.escape')
-  close(): void {
-    this.isOpen.set(false);
+    this.lightbox?.open({ src: this.src(), alt: this.alt(), caption: this.caption() });
   }
 }

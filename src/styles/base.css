@@ -22,3 +22,9 @@ html {
   /* Always reserve scrollbar space to prevent layout shift on navigation */
   scrollbar-gutter: stable;
 }
+
+/* Freeze the page behind any open modal <dialog> (e.g. the article lightbox). The stable
+   scrollbar gutter above keeps this from shifting the layout. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}

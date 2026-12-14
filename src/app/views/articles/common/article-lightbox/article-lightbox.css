@@ -1,0 +1,101 @@
+/* The host is the <dialog>: reset its UA box into a full-viewport stage; the dimming lives on ::backdrop. */
+:host {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  /* Room for the close button above on mobile; room for the prev/next buttons at the sides on wider screens. */
+  padding: 64px 16px 24px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+@media (min-width: 640px) {
+  :host {
+    padding: 24px 64px;
+  }
+}
+
+:host([open]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host::backdrop {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.article-lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* Shrinks to the space left beside the caption; object-fit keeps the aspect ratio. */
+.article-lightbox-figure img {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.article-lightbox-figure figcaption {
+  flex: none;
+  margin-top: 12px;
+  max-width: 72ch;
+  font-size: 0.875rem;
+  font-family: 'Space-Grotesk';
+  color: var(--fg-3);
+  text-align: center;
+}
+
+.article-lightbox-counter {
+  margin-right: 8px;
+  color: var(--traxus-primary);
+}
+
+.article-lightbox-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-card);
+  background-color: #090909;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+
+.article-lightbox-button:hover,
+.article-lightbox-button:focus-visible {
+  color: var(--traxus-primary);
+  border-color: var(--traxus-primary);
+}
+
+.article-lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.article-lightbox-prev,
+.article-lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.article-lightbox-prev {
+  left: 12px;
+}
+
+.article-lightbox-next {
+  right: 12px;
+}

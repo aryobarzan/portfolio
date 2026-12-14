@@ -1,0 +1,45 @@
+<!-- Outside the @if, so it exists when showModal() runs and receives the initial focus. -->
+<button
+  type="button"
+  class="article-lightbox-button article-lightbox-close"
+  (click)="lightbox.close()"
+  aria-label="Close"
+  autofocus
+>
+  <span class="material-symbols-outlined">close</span>
+</button>
+
+@if (lightbox.current(); as image) {
+  @if (lightbox.hasMultiple()) {
+    <button
+      type="button"
+      class="article-lightbox-button article-lightbox-prev"
+      (click)="lightbox.prev()"
+      aria-label="Previous image"
+    >
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <button
+      type="button"
+      class="article-lightbox-button article-lightbox-next"
+      (click)="lightbox.next()"
+      aria-label="Next image"
+    >
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+  }
+
+  <figure class="article-lightbox-figure">
+    <img [src]="image.src | cloudinary: 1200" [alt]="image.alt" />
+    @if (image.caption || lightbox.hasMultiple()) {
+      <figcaption>
+        @if (lightbox.hasMultiple()) {
+          <span class="article-lightbox-counter" aria-live="polite">
+            {{ counter(lightbox.index() + 1) }} / {{ counter(lightbox.count()) }}
+          </span>
+        }
+        {{ image.caption }}
+      </figcaption>
+    }
+  </figure>
+}
