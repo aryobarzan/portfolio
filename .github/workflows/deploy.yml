@@ -35,6 +35,9 @@ jobs:
       - name: Build production bundle
         run: pnpm exec ng build
 
+      - name: Generate route files and sitemap
+        run: node scripts/generate-static-routes.mjs docs
+
       # From here on, the source repo's freshly built ./docs is what gets deployed.
       # Steps above this point gate everything after it: if tests or the build fail, nothing is pushed.
 

@@ -35,3 +35,6 @@ jobs:
 
       - name: Build production bundle
         run: pnpm exec ng build
+
+      - name: Generate route files and sitemap
+        run: node scripts/generate-static-routes.mjs docs

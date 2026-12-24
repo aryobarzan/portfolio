@@ -42,6 +42,16 @@ Tests execute in Node using a `jsdom` DOM environment rather than a real browser
 
 The production build is hosted on a public repository using GitHub Pages: https://github.com/aryobarzan/aryobarzan
 
+### Route files and sitemap
+
+GitHub Pages serves unknown paths via `404.html` with a 404 status, which keeps search engines from indexing them. After each build, both workflows therefore run:
+
+```bash
+node scripts/generate-static-routes.mjs docs
+```
+
+It reads `app.routes.ts` and writes a copy of `index.html` for every route (e.g. `projects.html` for `/projects`) as well as `sitemap.xml`. New routes and articles are picked up automatically; routes with parameters, wildcards or children fail the build, as the script doesn't support them.
+
 ## CI/CD
 
 Two GitHub Actions workflows:
